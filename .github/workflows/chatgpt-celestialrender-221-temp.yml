@@ -1,0 +1,27 @@
+name: Temporary CelestialRender 2.2.1 build
+
+on:
+  pull_request:
+    branches:
+      - trunk
+    paths:
+      - 'chatgpt-build/celestialfix/**'
+      - '.github/workflows/chatgpt-celestialrender-221-temp.yml'
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Restore
+        run: dotnet restore chatgpt-build/celestialfix/CelestialRenderFactoryFix.csproj
+      - name: Build
+        run: dotnet build chatgpt-build/celestialfix/CelestialRenderFactoryFix.csproj -c Release --no-restore
+      - name: Upload DLL
+        uses: actions/upload-artifact@v4
+        with:
+          name: CelestialRender-FactoryFix-2.2.1
+          path: chatgpt-build/celestialfix/bin/Release/CelestialRender.FactoryFix.dll
