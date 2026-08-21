@@ -1,0 +1,26 @@
+name: Temporary FullStarmap 0.4.0 build
+
+on:
+  pull_request:
+    branches:
+      - trunk
+    paths:
+      - 'chatgpt-build/fullstarmap/**'
+
+jobs:
+  build-fullstarmap:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Restore
+        run: dotnet restore chatgpt-build/fullstarmap/FullStarmap.csproj
+      - name: Build
+        run: dotnet build chatgpt-build/fullstarmap/FullStarmap.csproj -c Release --no-restore
+      - name: Upload DLL
+        uses: actions/upload-artifact@v4
+        with:
+          name: FullStarmap-0.4.0-dll
+          path: chatgpt-build/fullstarmap/bin/Release/DSP_FullStarmap.dll
